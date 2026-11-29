@@ -1,0 +1,48 @@
+:root{--fundo:#f4f6f8;--papel:#fff;--tinta:#101828;--suave:#667085;--linha:#e4e7ec;--acento:#2563eb;--erro:#d92d20;--raio:10px;--sombra:0 1px 2px rgba(16,24,40,.06)}
+body.escuro{--fundo:#0c111d;--papel:#111827;--tinta:#f2f4f7;--suave:#98a2b3;--linha:#1f2937;--acento:#60a5fa;--erro:#f97066;--sombra:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.55 ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif}
+h1,h2{margin:0;letter-spacing:-.02em}
+h1{font-size:1.5rem}h2{font-size:1rem}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.lateral{background:var(--papel);border-right:1px solid var(--linha);padding:20px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+.marca{font-weight:700;display:flex;align-items:center;gap:8px}
+.ponto{width:10px;height:10px;border-radius:50%;background:var(--acento);display:inline-block}
+.lateral nav{display:grid;gap:4px}
+.lateral a{text-decoration:none;color:var(--suave);padding:8px 10px;border-radius:8px;font-size:.9rem}
+.lateral a.ativo,.lateral a:hover{background:color-mix(in srgb,var(--acento) 10%,transparent);color:var(--tinta)}
+.tema{margin-top:auto;background:none;border:1px solid var(--linha);border-radius:8px;padding:9px;color:var(--suave);cursor:pointer}
+main{padding:28px clamp(16px,3vw,36px);display:grid;gap:22px;align-content:start}
+.cabecalho{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.kicker{margin:0 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--suave)}
+.cabecalho__acoes{display:flex;align-items:center;gap:14px}
+.atualizado{font-size:.8rem;color:var(--suave)}
+.botao{background:var(--acento);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:600;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpis article{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;box-shadow:var(--sombra)}
+.kpis p{margin:0;font-size:.8rem;color:var(--suave)}
+.kpis strong{display:block;font-size:1.7rem;letter-spacing:-.03em;margin:4px 0}
+.kpis span{font-size:.78rem}
+.alta{color:#039855}.baixa{color:#039855}
+.grafico,.tabela-area{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:18px;box-shadow:var(--sombra)}
+.grafico__cabecalho{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.legenda{display:flex;gap:14px;font-size:.78rem;color:var(--suave)}
+.legenda span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.l1::before{background:var(--acento)}.l2::before{background:var(--erro)}
+canvas{width:100%;display:block;margin-top:10px}
+.tabela-topo{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtros input,.filtros select{font:inherit;font-size:.86rem;padding:8px 10px;border:1px solid var(--linha);border-radius:8px;background:var(--fundo);color:var(--tinta)}
+.filtros input{min-width:230px}
+.tabela-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--linha);white-space:nowrap}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);cursor:pointer;user-select:none}
+.num{text-align:right}
+code{font-size:.82rem;background:var(--fundo);padding:2px 6px;border-radius:5px}
+.tag{font-size:.72rem;padding:3px 8px;border-radius:999px;font-weight:600}
+.tag--ok{background:#ecfdf3;color:#027a48}.tag--erro{background:#fef3f2;color:#b42318}.tag--info{background:#eff8ff;color:#175cd3}
+body.escuro .tag--ok{background:#052e1c;color:#75e0a7}body.escuro .tag--erro{background:#3b0a06;color:#fda29b}body.escuro .tag--info{background:#0b2a5b;color:#b2ddff}
+.vazio{color:var(--suave);font-size:.86rem}
+@media (max-width:900px){.app{grid-template-columns:1fr}.lateral{position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap}.lateral nav{display:flex;flex-wrap:wrap}.tema{margin:0}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.kpis{grid-template-columns:1fr}}

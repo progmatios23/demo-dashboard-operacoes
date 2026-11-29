@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Operações — Logística</title>
+<meta name="description" content="Painel web para acompanhar pedidos, atrasos e desempenho de entregas.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="lateral">
+    <div class="marca"><span class="ponto"></span>Operação</div>
+    <nav aria-label="Seções">
+      <a class="ativo" href="#">Visão geral</a>
+      <a href="#">Pedidos</a>
+      <a href="#">Entregas</a>
+      <a href="#">Ocorrências</a>
+      <a href="#">Relatórios</a>
+    </nav>
+    <button id="tema" class="tema">Tema escuro</button>
+  </aside>
+  <main>
+    <header class="cabecalho">
+      <div><p class="kicker">Últimos 14 dias</p><h1>Visão geral</h1></div>
+      <div class="cabecalho__acoes"><span class="atualizado" id="atualizado">atualizado agora</span><button id="exportar" class="botao">Exportar CSV</button></div>
+    </header>
+    <section class="kpis" aria-label="Indicadores">
+      <article><p>Pedidos</p><strong id="kpiPedidos">1.284</strong><span class="alta">+8,2%</span></article>
+      <article><p>Entregues no prazo</p><strong id="kpiPrazo">93,4%</strong><span class="alta">+1,6 p.p.</span></article>
+      <article><p>Atrasos</p><strong id="kpiAtrasos">37</strong><span class="baixa">-12</span></article>
+      <article><p>Tempo médio</p><strong id="kpiTempo">2,4 d</strong><span class="baixa">-0,3 d</span></article>
+    </section>
+    <section class="grafico">
+      <div class="grafico__cabecalho"><h2>Entregas por dia</h2><div class="legenda"><span class="l1">no prazo</span><span class="l2">atrasadas</span></div></div>
+      <canvas id="chart" height="220" role="img" aria-label="Gráfico de entregas no prazo e atrasadas nos últimos 14 dias"></canvas>
+    </section>
+    <section class="tabela-area">
+      <div class="tabela-topo">
+        <h2>Pedidos recentes</h2>
+        <div class="filtros">
+          <input id="busca" type="search" placeholder="Buscar por cliente ou código" aria-label="Buscar pedidos">
+          <select id="status" aria-label="Filtrar por status">
+            <option value="">Todos</option><option>No prazo</option><option>Atrasado</option><option>Em rota</option><option>Entregue</option>
+          </select>
+        </div>
+      </div>
+      <div class="tabela-scroll">
+        <table id="tabela"><thead><tr><th data-chave="codigo">Pedido</th><th data-chave="cliente">Cliente</th><th data-chave="cidade">Cidade</th><th data-chave="status">Status</th><th data-chave="dias" class="num">Dias</th><th data-chave="valor" class="num">Valor</th></tr></thead><tbody></tbody></table>
+      </div>
+      <p class="vazio" id="vazio" hidden>Nenhum pedido com esse filtro.</p>
+    </section>
+  </main>
+</div>
+<script src="assets/mock.js"></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
