@@ -23,7 +23,7 @@ python3 -m http.server 8080
 
 ## Decisões
 - **Gráfico sem dependência.** 40 linhas de Canvas em vez de 300 KB de biblioteca.
-- **Filtro no cliente.** O mock tem 10 pedidos; a mesma lógica serve para 10 mil com paginação.
+- **Filtro no cliente.** O mock tem 10 pedidos; para volume maior, o mesmo filtro iria para a API com paginação.
 - **Exportar é botão, não promessa.** Gera o CSV real e baixa.
 
 MIT.

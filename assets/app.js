@@ -31,6 +31,7 @@ function desenharGrafico() {
   const largura = canvas.clientWidth || 800;
   const altura = 220;
   canvas.width = largura * dpr; canvas.height = altura * dpr;
+  canvas.style.height = `${altura}px`;
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
   const dias = window.DADOS.dias;
@@ -61,21 +62,50 @@ function desenharGrafico() {
 
 document.getElementById('busca')?.addEventListener('input', (e) => { estado.busca = e.target.value; renderTabela(); });
 document.getElementById('status')?.addEventListener('change', (e) => { estado.status = e.target.value; renderTabela(); });
-document.querySelectorAll('th[data-chave]').forEach((th) => th.addEventListener('click', () => {
-  const chave = th.dataset.chave;
+function ordenarPor(botao) {
+  const chave = botao.dataset.chave;
   estado.ordem = { chave, dir: estado.ordem.chave === chave ? -estado.ordem.dir : 1 };
+  document.querySelectorAll('th[data-chave]').forEach((th) => {
+    th.setAttribute('aria-sort', th.dataset.chave === chave
+      ? (estado.ordem.dir === 1 ? 'ascending' : 'descending') : 'none');
+  });
+  renderTabela();
+}
+document.querySelectorAll('button.ordenar').forEach((botao) => {
+  botao.addEventListener('click', () => ordenarPor(botao));
+});
+document.querySelectorAll('.lateral nav button[data-status]').forEach((botao) => botao.addEventListener('click', () => {
+  document.querySelectorAll('.lateral nav button').forEach((b) => b.classList.remove('ativo'));
+  botao.classList.add('ativo');
+  estado.status = botao.dataset.status;
+  document.getElementById('status').value = estado.status;
   renderTabela();
 }));
+document.getElementById('relatorios')?.addEventListener('click', () => document.getElementById('exportar')?.click());
+function pedidosVisiveis() {
+  const termo = estado.busca.toLowerCase();
+  return window.DADOS.pedidos.filter((p) => (!estado.status || p.status === estado.status)
+    && (!termo || `${p.codigo} ${p.cliente}`.toLowerCase().includes(termo)));
+}
+
+function linhaCsv(valores) {
+  return valores.map((v) => {
+    const texto = String(v ?? '');
+    return /[;"\n]/.test(texto) ? `"${texto.replace(/"/g, '""')}"` : texto;
+  }).join(';');
+}
+
 document.getElementById('exportar')?.addEventListener('click', () => {
   const linhas = [['codigo', 'cliente', 'cidade', 'status', 'dias', 'valor']]
-    .concat(window.DADOS.pedidos.map((p) => [p.codigo, p.cliente, p.cidade, p.status, p.dias, p.valor]));
-  const csv = linhas.map((l) => l.join(';')).join('\n');
+    .concat(pedidosVisiveis().map((p) => [p.codigo, p.cliente, p.cidade, p.status, p.dias, p.valor]));
+  const csv = '\ufeff' + linhas.map(linhaCsv).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a'); a.href = url; a.download = 'pedidos.csv'; a.click();
   URL.revokeObjectURL(url);
 });
-document.getElementById('tema')?.addEventListener('click', () => {
-  document.body.classList.toggle('escuro');
+document.getElementById('tema')?.addEventListener('click', (evento) => {
+  const escuro = document.body.classList.toggle('escuro');
+  evento.currentTarget.setAttribute('aria-pressed', String(escuro));
   desenharGrafico();
 });
 window.addEventListener('resize', desenharGrafico);

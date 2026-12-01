@@ -9,8 +9,8 @@ h1{font-size:1.5rem}h2{font-size:1rem}
 .marca{font-weight:700;display:flex;align-items:center;gap:8px}
 .ponto{width:10px;height:10px;border-radius:50%;background:var(--acento);display:inline-block}
 .lateral nav{display:grid;gap:4px}
-.lateral a{text-decoration:none;color:var(--suave);padding:8px 10px;border-radius:8px;font-size:.9rem}
-.lateral a.ativo,.lateral a:hover{background:color-mix(in srgb,var(--acento) 10%,transparent);color:var(--tinta)}
+.lateral nav button{text-align:left;background:none;border:0;color:var(--suave);padding:8px 10px;border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer}
+.lateral nav button.ativo,.lateral nav button:hover{background:color-mix(in srgb,var(--acento) 10%,transparent);color:var(--tinta)}
 .tema{margin-top:auto;background:none;border:1px solid var(--linha);border-radius:8px;padding:9px;color:var(--suave);cursor:pointer}
 main{padding:28px clamp(16px,3vw,36px);display:grid;gap:22px;align-content:start}
 .cabecalho{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
@@ -29,7 +29,7 @@ main{padding:28px clamp(16px,3vw,36px);display:grid;gap:22px;align-content:start
 .legenda{display:flex;gap:14px;font-size:.78rem;color:var(--suave)}
 .legenda span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
 .l1::before{background:var(--acento)}.l2::before{background:var(--erro)}
-canvas{width:100%;display:block;margin-top:10px}
+#chart{width:100%;height:220px;display:block;margin-top:10px}
 .tabela-topo{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .filtros{display:flex;gap:8px;flex-wrap:wrap}
 .filtros input,.filtros select{font:inherit;font-size:.86rem;padding:8px 10px;border:1px solid var(--linha);border-radius:8px;background:var(--fundo);color:var(--tinta)}
@@ -37,7 +37,9 @@ canvas{width:100%;display:block;margin-top:10px}
 .tabela-scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.88rem}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--linha);white-space:nowrap}
-th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);cursor:pointer;user-select:none}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);user-select:none}
+.ordenar{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;width:100%;text-align:left}
+th.num .ordenar{text-align:right}
 .num{text-align:right}
 code{font-size:.82rem;background:var(--fundo);padding:2px 6px;border-radius:5px}
 .tag{font-size:.72rem;padding:3px 8px;border-radius:999px;font-weight:600}
