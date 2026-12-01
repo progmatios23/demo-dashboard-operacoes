@@ -1,5 +1,7 @@
 # Painel de Operações
 
+[![ci](https://github.com/progmatios23/demo-dashboard-operacoes/actions/workflows/ci.yml/badge.svg)](https://github.com/progmatios23/demo-dashboard-operacoes/actions/workflows/ci.yml)
+
 Dashboard web para acompanhar pedidos e desempenho de entrega. Os dados são um
 mock local (sem back-end), mas todas as interações funcionam: filtro, busca,
 ordenação, tema e exportação.
